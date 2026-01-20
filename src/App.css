@@ -1,0 +1,489 @@
+/* =========================================
+   1. IMPORTS & FONTS
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap'); /* For Signature */
+
+/* =========================================
+   2. GLOBAL VARIABLES
+   ========================================= */
+:root {
+  --primary-color: #2c3e50; /* Deep Blue/Grey */
+  --accent-color: #d4af37;  /* Gold/Luxury */
+  --light-bg: #f8f9fa;
+  --dark-text: #333;
+  --white: #ffffff;
+}
+
+/* =========================================
+   3. BASE STYLES
+   ========================================= */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--light-bg);
+  color: var(--dark-text);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* Prevent horizontal scroll globally */
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand, .offcanvas-title, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+  font-family: 'Playfair Display', serif; /* Elegant font for titles */
+}
+
+a {
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+/* Helper Utilities */
+.tracking-wide { letter-spacing: 2px; }
+.cursor-pointer { cursor: pointer; }
+.object-fit-cover { object-fit: cover; }
+.hover-scale { transition: transform 0.2s; }
+.hover-scale:hover { transform: scale(1.02); }
+
+/* Animation Fade In */
+.animation-fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   4. NAVBAR STYLES
+   ========================================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1050 !important; 
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Desktop Link Hover Effect (Gold Line) */
+.link-hover {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.link-hover::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+.link-hover:hover::after {
+  width: 100%;
+}
+
+.link-hover:hover {
+  color: var(--accent-color) !important;
+}
+
+/* =========================================
+   5. MOBILE MENU & PROFILE SIDEBAR (OFFCANVAS)
+   ========================================= */
+
+/* High Z-Index to show above Navbar */
+.offcanvas {
+  z-index: 1060 !important; 
+  border: none !important;
+  box-shadow: 0 0 50px rgba(0,0,0,0.2); 
+}
+
+/* Background Blur Effect (Glassmorphism) */
+.offcanvas-backdrop.show {
+  opacity: 1 !important; 
+  background-color: rgba(0, 0, 0, 0.4); 
+  backdrop-filter: blur(8px); /* ✨ BLUR MAGIC */
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1055 !important; 
+  transition: all 0.3s ease-in-out;
+}
+
+/* Close Button Styling */
+.offcanvas-header .btn-close {
+  opacity: 0.5;
+  transition: 0.3s;
+}
+.offcanvas-header .btn-close:hover {
+  opacity: 1;
+  transform: rotate(90deg);
+}
+
+/* =========================================
+   6. LOGIN & SIGNUP PAGE STYLES (NEW)
+   ========================================= */
+/* Auth Inputs: Border Bottom Only */
+.form-control {
+  border-radius: 4px;
+}
+
+/* Override for Auth Pages specifically to look cleaner */
+input[type="email"].border-0, 
+input[type="password"].border-0, 
+input[type="text"].border-0, 
+input[type="tel"].border-0 {
+  border-radius: 0;
+  border-bottom: 1px solid #ddd !important;
+  padding-left: 0;
+}
+
+/* Placeholder Color */
+.form-control::placeholder {
+  color: #ccc;
+  font-weight: 300;
+  font-size: 0.9rem;
+}
+
+/* Focus Effect: Gold Border */
+.form-control:focus {
+  border-color: var(--accent-color) !important;
+  box-shadow: none !important;
+  background-color: transparent;
+}
+
+.vh-100 {
+  min-height: 100vh;
+}
+
+/* =========================================
+   7. HERO SECTION & ANIMATIONS
+   ========================================= */
+.hero-section {
+  background: url('https://images.unsplash.com/photo-1550614000-4b9519e02a29?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+  min-height: 85vh;
+  margin-top: -1px;
+  position: relative;
+}
+
+.hero-overlay {
+  background: linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.3));
+  z-index: 1;
+}
+
+.hero-title {
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.text-outline {
+  -webkit-text-stroke: 1px #fff;
+  color: transparent;
+}
+
+/* Thread Animation (Banner) */
+.embroidery-banner-section {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+  border-bottom: 3px solid var(--accent-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.thread-animation {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.1;
+}
+
+.thread {
+  position: absolute;
+  width: 1px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.3);
+  top: -100px;
+  left: calc(10% * var(--i));
+  animation: threadDrop 3s infinite linear;
+  animation-delay: calc(0.2s * var(--i));
+}
+
+@keyframes threadDrop {
+  0% { transform: translateY(0); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+/* =========================================
+   8. PRODUCT & CATEGORY CARDS
+   ========================================= */
+.category-card {
+  transition: transform 0.4s ease;
+  cursor: pointer;
+  border-radius: 0; 
+}
+
+.category-card:hover {
+  transform: translateY(-10px);
+}
+
+.category-overlay {
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  width: 100%;
+}
+
+.product-card {
+  overflow: hidden;
+  border-radius: 8px;
+  background: white;
+  transition: box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+.product-card .product-img {
+  transition: transform 0.6s ease;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.08);
+}
+
+/* =========================================
+   9. SCROLL TO TOP BUTTON
+   ========================================= */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 2px solid var(--accent-color);
+  color: var(--accent-color);
+  font-size: 1.4rem;
+  cursor: pointer;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scroll-top-btn:hover {
+  background-color: var(--accent-color);
+  color: white;
+  transform: translateY(-8px) rotate(45deg); 
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+  border-radius: 50%;
+}
+
+.scroll-top-btn:hover svg {
+  transform: rotate(-45deg);
+  transition: transform 0.4s ease;
+}
+
+/* =========================================
+   10. FOOTER & MISC
+   ========================================= */
+footer {
+  background-color: #1a1a1a;
+  color: #b0b0b0;
+}
+
+.hover-text-white:hover {
+  color: #fff !important;
+  padding-left: 5px;
+}
+
+/* Badge Styling */
+.badge {
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   11. MOBILE RESPONSIVENESS
+   ========================================= */
+
+/* Tablets & Mobile (Max width 991px) */
+@media (max-width: 991px) {
+  .navbar-brand {
+    font-size: 1.2rem;
+  }
+  
+  .hero-section {
+    min-height: 60vh;
+    background-position: center;
+  }
+
+  .display-4, .display-5, .display-6 {
+    font-size: 2rem;
+  }
+
+  section {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+}
+
+/* Small Mobile (Max width 576px) */
+@media (max-width: 576px) {
+  .scroll-top-btn {
+    bottom: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+  }
+
+  .g-4, .g-5 {
+    --bs-gutter-y: 1.5rem;
+  }
+  
+  .offcanvas {
+    max-width: 85% !important;
+  }
+}
+
+/* =========================================
+   12. ADMIN & UTILS
+   ========================================= */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.4); }
+
+.transition-all { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* =========================================
+   13. MOBILE GALLERY SLIDER (Slide Grill)
+   ========================================= */
+
+/* Hide Scrollbar but keep functionality */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+  scroll-behavior: smooth;
+}
+
+/* Snap Effect (Magnetic Scroll) */
+.snap-x {
+  scroll-snap-type: x mandatory;
+}
+.snap-center {
+  scroll-snap-align: center;
+}
+
+/* Image Zoom Effect on Desktop */
+.hover-zoom {
+  transition: transform 0.5s ease;
+}
+.group-hover-effect:hover .hover-zoom {
+  transform: scale(1.1);
+}
+.group-hover-effect:hover .hover-opacity {
+  opacity: 1 !important;
+}
+
+/* =========================================
+   14. PREMIUM RANGE SLIDER (Shop Page)
+   ========================================= */
+.premium-range {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #e9ecef;
+  border-radius: 5px;
+  outline: none;
+  transition: background 0.3s;
+}
+
+.premium-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-color); /* Gold */
+  border: 2px solid white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.premium-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.price-input {
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid #ced4da;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: border-color 0.3s;
+}
+
+.price-input:focus {
+  border-color: var(--accent-color);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+.price-chip {
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid #dee2e6;
+  background: white;
+}
+
+.price-chip.active {
+  background: var(--dark-text);
+  color: white;
+  border-color: var(--dark-text);
+}
+
+/* =========================================
+   15. PROFESSIONAL INVOICE PRINT STYLES
+   ========================================= */
+@media print {
+  /* Sab kuch chupa do */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Sirf Invoice section dikhao */
+  #printable-invoice, #printable-invoice * {
+    visibility: visible;
+  }
+
+  /* Invoice ko page ke top par set karo */
+  #printable-invoice {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white;
+    padding: 20px;
+    display: block !important; /* Force show */
+  }
+
+  /* Modal, Backdrop, Sidebar, Buttons hide */
+  .modal-backdrop, .modal, .sidebar, .navbar, .btn, .no-print {
+    display: none !important;
+  }
+}
